@@ -1,20 +1,69 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
-  </ion-toolbar>
-</ion-header>
+<ion-content>
+  <div class="pergamino-dashboard">
+    
+    <div class="control-panel">
+      <h1 class="titulo-pergamino">Generador de Pergaminos</h1>
+      <p class="subtitulo-seguridad">Misión Oficial de Seguridad</p>
+      
+      <form [formGroup]="misionForm" (ngSubmit)="descargarDocumento()">
+        
+        <div class="form-group">
+          <label>Código de Misión (5 dígitos/letras)</label>
+          <input type="text" formControlName="codigo" placeholder="Ej: X1902">
+          
+          @if (misionForm.get('codigo')?.invalid && (misionForm.get('codigo')?.dirty || misionForm.get('codigo')?.touched)) {
+            <span class="error">{{ getErrorMessage('codigo') }}</span>
+          }
+        </div>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+       <div class="form-group">
+  <label>Categoría de Rango</label>
+  <select formControlName="rango">
+    <option value="Rango S - Confidencial">Rango S - Confidencial</option>
+    <option value="Rango A - Élite">Rango A - Élite</option>
+    <option value="Rango B - Avanzado">Rango B - Avanzado</option>
+    <option value="Rango C - Estándar">Rango C - Estándar</option>
+    <option value="Rango D - Trivial">Rango D - Trivial</option>
+  </select>
+</div>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+        <div class="form-group">
+          <label>Oficial Encargado</label>
+          <input type="text" formControlName="encargado" placeholder="Ej: alberto">
+          
+          @if (misionForm.get('encargado')?.invalid && (misionForm.get('encargado')?.dirty || misionForm.get('encargado')?.touched)) {
+            <span class="error">{{ getErrorMessage('encargado') }}</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label>Objetivos de la Misión</label>
+          <textarea formControlName="objetivo" rows="6" placeholder="Describa la misión..."></textarea>
+          
+          @if (misionForm.get('objetivo')?.invalid && (misionForm.get('objetivo')?.dirty || misionForm.get('objetivo')?.touched)) {
+            <span class="error">{{ getErrorMessage('objetivo') }}</span>
+          }
+        </div>
+
+        <button type="submit" class="btn-generar" [disabled]="misionForm.invalid">
+          Generar y Descargar PDF
+        </button>
+
+      </form>
+    </div>
+
+    <div class="preview-panel">
+      <div class="header-preview">
+        <h2 class="subtitulo-preview">Vista Previa en Tiempo Real</h2>
+        <span class="status-badge">Listo para exportar</span>
+      </div>
+      
+      <div class="iframe-viewer">
+        @if (previewUrl()) {
+          <iframe [src]="previewUrl()" width="100%" height="100%" title="PDF Preview"></iframe>
+        }
+      </div>
+    </div>
+
   </div>
 </ion-content>
